@@ -331,14 +331,17 @@ function StoryScreen:showPanel()
 
 	-- Pose reacts to the narration, which is the cheapest way to make a
 	-- two-panel scene feel animated.
+	-- Reduced motion means "no movement for its own sake": the pose still
+	-- changes, it just does not animate into place.
+	local speed = if self.settings.reducedMotion then 0 else 0.3
 	if string.find(panel, "run") or string.find(panel, "sprint") then
-		self.figure:animateTo("run", 0.3)
+		self.figure:animateTo("run", speed)
 	elseif string.find(panel, "crouch") or string.find(panel, "kneel") then
-		self.figure:animateTo("crouch", 0.3)
+		self.figure:animateTo("crouch", speed)
 	elseif string.find(panel, "reach") or string.find(panel, "climb") then
-		self.figure:animateTo("reach", 0.3)
+		self.figure:animateTo("reach", speed)
 	else
-		self.figure:animateTo("idle", 0.4)
+		self.figure:animateTo("idle", if self.settings.reducedMotion then 0 else 0.4)
 	end
 end
 

@@ -43,6 +43,7 @@ mkdirSync(outDir, { recursive: true });
 run(process.execPath, [join(root, "scripts", "check.mjs")], "static check");
 run(process.execPath, [join(root, "scripts", "run_tests.mjs")], "unit tests");
 run(process.execPath, [join(root, "scripts", "palette_check.mjs")], "palette key coverage");
+run(process.execPath, [join(root, "scripts", "api_check.mjs")], "client API surface");
 
 // The browser build is generated from the same Luau source, so it is verified
 // here too: a converter or bridge regression must not reach the preview.
@@ -70,11 +71,15 @@ if (parity.status === 2) {
 const rojo = which("rojo") ? "rojo" : existsSync(join(root, "tools", "rojo")) ? join(root, "tools", "rojo") : null;
 
 if (rojo === null) {
-	console.log("\n▸ Rojo not found");
-	console.log("  Source verified. To build a place file, install Rojo and re-run `npm run build`:");
+	// No Rojo: write the place file ourselves from the same project manifest.
+	// `npm run build:place` does exactly this on its own if you only want the file.
+	console.log("\n▸ Rojo not found — building the place file directly");
+	run(process.execPath, [join(root, "scripts", "build_place.mjs")], "write place file");
+	run(process.execPath, [join(root, "scripts", "place_check.mjs")], "validate place file");
+	console.log(`\n✓ built ${placeFile}`);
+	console.log("  Open it in Roblox Studio and press Play. For live sync instead, install Rojo:");
 	console.log("    rokit add rojo-rbx/rojo        # or: aftman add rojo-rbx/rojo");
-	console.log("    npm run build                  # -> build/StickHeist.rbxlx");
-	console.log("\n  Then open the place in Studio with the Rojo plugin, or build from the CLI.");
+	console.log("    rojo serve                     # then connect from the Studio plugin");
 	process.exit(0);
 }
 

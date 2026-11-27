@@ -26,6 +26,7 @@
 ]]
 
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local Palette = require(script.Parent.Palette)
 
@@ -220,7 +221,59 @@ function StickFigure:stopIdle()
 	end
 end
 
+--[[
+	Pose change with a short cross-fade.
+
+	`setPose` positions every joint immediately, which snaps between poses. A
+	tween would need numeric endpoints for every joint, and the layout is computed
+	from the pose table rather than stored, so instead this dips the figure and
+	swaps at the bottom of the dip: cheap, and it reads as a motion cue rather
+	than a teleport.
+
+	Rapid calls cannot stack: any dip already in flight is cancelled first. Pass
+	duration 0 for reduced motion — StoryScreen does, via applySettings.
+]]
+function StickFigure:animateTo(poseName: string, duration: number?)
+	if self.pose == poseName and self.poseTween == nil then
+		return
+	end
+	local seconds = duration or 0.25
+	if seconds <= 0 or self.root == nil or self.root.Parent == nil then
+		self:setPose(poseName)
+		return
+	end
+	if self.poseTween then
+		self.poseTween:Cancel()
+		self.poseTween = nil
+	end
+	local basePosition = self.basePosition or self.root.Position
+	self.basePosition = basePosition
+
+	self.poseTween = TweenService:Create(
+		self.root,
+		TweenInfo.new(seconds * 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+		{ Position = basePosition + UDim2.fromOffset(0, 6) }
+	)
+	self.poseTween:Play()
+	task.delay(seconds * 0.5, function()
+		if self.root == nil or self.root.Parent == nil then
+			return
+		end
+		self:setPose(poseName)
+		local back = TweenService:Create(
+			self.root,
+			TweenInfo.new(seconds * 0.5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+			{ Position = basePosition }
+		)
+		back:Play()
+	end)
+end
+
 function StickFigure:destroy()
+	if self.poseTween then
+		self.poseTween:Cancel()
+		self.poseTween = nil
+	end
 	self:stopIdle()
 	if self.root then
 		self.root:Destroy()

@@ -14,9 +14,11 @@
 		"serve": "node scripts/serve_web.mjs",
 		"smoke:web": "node scripts/luaify.mjs && node scripts/bundle_web.mjs && node scripts/smoke_web.mjs && node scripts/dom_smoke.mjs",
 		"build": "node scripts/build.mjs",
-		"verify": "node scripts/check.mjs && node scripts/run_tests.mjs && node scripts/palette_check.mjs && npm run smoke:web && node scripts/verify_port.mjs",
+		"verify": "node scripts/check.mjs && node scripts/run_tests.mjs && node scripts/palette_check.mjs && node scripts/api_check.mjs && npm run smoke:web && node scripts/verify_port.mjs",
 		"parity": "node scripts/verify_port.mjs",
-		"palette": "node scripts/palette_check.mjs"
+		"palette": "node scripts/palette_check.mjs",
+		"place": "node scripts/build_place.mjs && node scripts/place_check.mjs",
+		"api": "node scripts/api_check.mjs"
 	},
 	"keywords": [
 		"roblox",
