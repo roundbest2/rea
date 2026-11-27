@@ -1,0 +1,34 @@
+{
+	"name": "stick-heist-roblox",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Stick Heist \u2014 an original branching stick-figure heist game for Roblox, with all endings and achievements.",
+	"license": "MIT",
+	"type": "module",
+	"scripts": {
+		"test": "node scripts/run_tests.mjs",
+		"check": "node scripts/check.mjs",
+		"audio": "node scripts/export_audio.mjs",
+		"luaify": "node scripts/luaify.mjs",
+		"web": "node scripts/luaify.mjs && node scripts/bundle_web.mjs",
+		"serve": "node scripts/serve_web.mjs",
+		"smoke:web": "node scripts/luaify.mjs && node scripts/bundle_web.mjs && node scripts/smoke_web.mjs && node scripts/dom_smoke.mjs",
+		"build": "node scripts/build.mjs",
+		"verify": "node scripts/check.mjs && node scripts/run_tests.mjs && node scripts/palette_check.mjs && npm run smoke:web && node scripts/verify_port.mjs",
+		"parity": "node scripts/verify_port.mjs",
+		"palette": "node scripts/palette_check.mjs"
+	},
+	"keywords": [
+		"roblox",
+		"rojo",
+		"luau",
+		"game"
+	],
+	"engines": {
+		"node": ">=20"
+	},
+	"devDependencies": {
+		"esbuild": "^0.28.2",
+		"fengari": "^0.1.5"
+	}
+}

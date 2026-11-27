@@ -1,0 +1,69 @@
+{
+	"name": "StickHeist",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"$className": "ReplicatedStorage",
+			"StickHeist": {
+				"$className": "Folder",
+				"$path": "src/shared/StickHeist"
+			}
+		},
+		"ServerScriptService": {
+			"$className": "ServerScriptService",
+			"StickHeistServer": {
+				"$className": "Folder",
+				"$path": "src/server"
+			}
+		},
+		"StarterPlayer": {
+			"$className": "StarterPlayer",
+			"StarterPlayerScripts": {
+				"$className": "StarterPlayerScripts",
+				"StickHeistClient": {
+					"$className": "Folder",
+					"$path": "src/client"
+				}
+			}
+		},
+		"Lighting": {
+			"$className": "Lighting",
+			"$properties": {
+				"Ambient": [0.05, 0.06, 0.09],
+				"OutdoorAmbient": [0.09, 0.1, 0.15],
+				"Brightness": 1.2,
+				"ClockTime": 1.2,
+				"GlobalShadows": true,
+				"EnvironmentDiffuseScale": 0.4,
+				"EnvironmentSpecularScale": 0.3
+			}
+		},
+		"Workspace": {
+			"$className": "Workspace",
+			"$properties": {
+				"Gravity": 196.2,
+				"StreamingEnabled": false
+			}
+		},
+		"Players": {
+			"$className": "Players",
+			"$properties": {
+				"CharacterAutoLoads": false,
+				"RespawnTime": 3
+			}
+		},
+		"StarterGui": {
+			"$className": "StarterGui",
+			"$properties": {
+				"ResetPlayerGuiOnSpawn": false,
+				"ScreenOrientation": "LandscapeSensor"
+			}
+		},
+		"SoundService": {
+			"$className": "SoundService",
+			"$properties": {
+				"RespectFilteringEnabled": true
+			}
+		}
+	}
+}

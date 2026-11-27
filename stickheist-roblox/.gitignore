@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Generated: the browser build is rebuilt by `npm run web`
+web/gen/
+web/game.bundle.js
+
+# Generated: upload these to Roblox, do not commit the binaries
+build/audio/
+build/*.rbxlx
+build/*.rbxl
+
+# Rojo/Studio local state
+*.rbxl.lock
+sourcemap.json
+
+# OS noise
+.DS_Store
+Thumbs.db

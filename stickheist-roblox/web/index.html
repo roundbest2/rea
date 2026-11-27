@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<title>Stick Heist — Last Light on Fable Street</title>
+		<meta
+			name="description"
+			content="An original stick-figure heist game: 20 endings, 26 achievements, built for Roblox and playable in the browser through the same Luau rules."
+		/>
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<main id="app">
+			<!-- Backdrop: CSS-only sets, one per story location. -->
+			<div id="backdrop" class="backdrop" data-location="plaza">
+				<div class="sky"></div>
+				<div class="moon"></div>
+				<div class="skyline far"></div>
+				<div class="skyline near">
+					<i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+				</div>
+				<div class="set plaza-set">
+					<div class="tower">
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+						<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+					</div>
+					<div class="pillars"><i></i><i></i><i></i><i></i></div>
+				</div>
+				<div class="set bay-set">
+					<div class="baydoor"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+					<div class="opening"></div>
+					<div class="boxes"><i></i><i></i><i></i><i></i></div>
+				</div>
+				<div class="set vault-set">
+					<div class="vaultroom">
+						<div class="vaultdoor"><div class="wheel"></div></div>
+						<div class="shelves"><i></i><i></i><i></i></div>
+					</div>
+				</div>
+				<div class="set alley-set">
+					<div class="wall left"></div>
+					<div class="wall right"></div>
+					<div class="warmdoor"></div>
+				</div>
+				<div class="set stairs-set">
+					<div class="steps"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+				</div>
+				<div class="weather rain"></div>
+				<div class="weather fog"></div>
+				<div class="policewash"></div>
+			</div>
+
+			<!-- The cast: one stick figure, posed by CSS. -->
+			<div id="figure" class="figure" data-pose="idle" aria-hidden="true">
+				<div class="head"></div>
+				<div class="neck"></div>
+				<div class="torso"></div>
+				<div class="belt"></div>
+				<div class="arm left"></div>
+				<div class="arm right"></div>
+				<div class="leg left"></div>
+				<div class="leg right"></div>
+			</div>
+
+			<header class="hud">
+				<div class="hud-left">
+					<div id="scene-title" class="chapter"></div>
+					<div id="scene-meta" class="location"></div>
+				</div>
+				<div class="hud-right">
+					<span id="stats" class="stats"></span>
+					<button id="open-gallery" class="ghost" type="button">Endings &amp; awards</button>
+				</div>
+			</header>
+
+			<section id="scene" class="scene">
+				<div class="text-panel">
+					<span id="speaker" class="speaker-plate" hidden></span>
+					<p id="narration" class="narration"></p>
+					<span id="hint" class="hint">click to continue</span>
+				</div>
+
+				<div class="choice-column">
+					<div id="choices" class="choices" role="group" aria-label="Choices"></div>
+					<button id="retry" class="retry" type="button" hidden>Try that again</button>
+				</div>
+			</section>
+		</main>
+
+		<!-- Ending card -->
+		<div id="ending" class="overlay" hidden>
+			<div class="ending-card">
+				<div id="ending-grade" class="ending-grade" data-grade="success"></div>
+				<div class="ending-head">
+					<h2 id="ending-name"></h2>
+					<span id="ending-new" class="stamp">NEW</span>
+				</div>
+				<p id="ending-text"></p>
+				<button id="continue-ending" class="primary" type="button">Continue</button>
+			</div>
+		</div>
+
+		<!-- Gallery -->
+		<div id="gallery" class="overlay" hidden>
+			<div class="gallery-shell">
+				<header class="gallery-head">
+					<h2>THE WHOLE NIGHT</h2>
+					<button id="close-gallery" class="ghost" type="button">Close</button>
+				</header>
+				<nav class="tabs">
+					<button id="tab-endings" class="tab active" type="button">Endings</button>
+					<button id="tab-awards" class="tab" type="button">Awards</button>
+					<button id="tab-stats" class="tab" type="button">Stats</button>
+				</nav>
+				<div id="gallery-body" class="gallery-body"></div>
+			</div>
+		</div>
+
+		<div id="toasts" class="toasts" aria-live="polite"></div>
+
+		<noscript>This build runs the game's Luau modules in WebAssembly; please enable JavaScript.</noscript>
+		<script type="module" src="game.bundle.js"></script>
+	</body>
+</html>
