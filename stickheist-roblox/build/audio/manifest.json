@@ -1,0 +1,52 @@
+{
+  "generatedBy": "scripts/export_audio.mjs",
+  "sampleRate": 22050,
+  "format": "mono 16-bit PCM",
+  "note": "Original synthesised audio. Upload each .wav as your own Roblox audio asset, then paste the asset ids into Audio.FALLBACK_IDS.",
+  "effects": {
+    "click": {
+      "seconds": 0.055,
+      "bytes": 2468
+    },
+    "ending": {
+      "seconds": 1.4,
+      "bytes": 61782
+    },
+    "fail": {
+      "seconds": 0.5,
+      "bytes": 22094
+    },
+    "success": {
+      "seconds": 0.85,
+      "bytes": 37528
+    },
+    "tick": {
+      "seconds": 0.04,
+      "bytes": 1808
+    },
+    "unlock": {
+      "seconds": 0.4,
+      "bytes": 17684
+    }
+  },
+  "worksheet": {
+    "click": {
+      "soundId": "rbxassetid://<PASTE_ID>"
+    },
+    "ending": {
+      "soundId": "rbxassetid://<PASTE_ID>"
+    },
+    "fail": {
+      "soundId": "rbxassetid://<PASTE_ID>"
+    },
+    "success": {
+      "soundId": "rbxassetid://<PASTE_ID>"
+    },
+    "tick": {
+      "soundId": "rbxassetid://<PASTE_ID>"
+    },
+    "unlock": {
+      "soundId": "rbxassetid://<PASTE_ID>"
+    }
+  }
+}

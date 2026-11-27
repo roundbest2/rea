@@ -6,6 +6,15 @@ __pycache__/
 # Distribution
 dist/
 build/
+# ...but the stickheist project ships built artifacts (place file, audio) as
+# deliverables: a directory rule cannot be undone by a negation, so re-include
+# the parents and exclude again inside them.
+!stickheist-roblox/build/
+stickheist-roblox/build/*
+!stickheist-roblox/build/StickHeist.rbxlx
+!stickheist-roblox/build/audio/
+!stickheist-roblox/build/audio/*.wav
+!stickheist-roblox/build/audio/*.json
 node_modules
 *.egg-info/
 *.egg

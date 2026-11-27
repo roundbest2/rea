@@ -5,10 +5,13 @@ node_modules/
 web/gen/
 web/game.bundle.js
 
-# Generated: upload these to Roblox, do not commit the binaries
-build/audio/
-build/*.rbxlx
-build/*.rbxl
+# Generated, but the place file and the audio are deliverables: someone has to
+# open the place and upload the WAVs, so they are committed. Everything else in
+# build/ is not.
+build/*
+!build/StickHeist.rbxlx
+!build/audio/
+build/audio/*.wav.tmp
 
 # Rojo/Studio local state
 *.rbxl.lock
